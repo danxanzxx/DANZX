@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskMaster Pro | Daniel Flores</title>
+    
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome para Íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Configuración personalizada de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#000000',
+                        celeste: '#38bdf8',
+                        marino: '#1e3a8a',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #000000; color: #ffffff; }
+        .glass-card {
+            background: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        
+        /* Estilo para simular ventana de navegador */
+        .browser-frame {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .browser-header {
+            background: #1a1a1a;
+            padding: 10px 15px;
+            display: flex;
+            gap: 6px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .dot { width: 8px; height: 8px; border-radius: 50%; }
+        .dot-red { background: #ff5f56; }
+        .dot-yellow { background: #ffbd2e; }
+        .dot-green { background: #27c93f; }
+    </style>
+</head>
+<body class="font-sans text-gray-200">
+
+    <!-- Navegación -->
+    <nav class="fixed w-full z-50 py-5 px-6 md:px-10 glass-card border-b border-white/5">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 text-white hover:text-celeste transition-all group">
+                <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+                <span class="font-semibold tracking-tight">Volver al Portafolio</span>
+            </a>
+            <div class="hidden md:flex items-center gap-4">
+                <span class="text-gray-500 text-xs font-mono uppercase tracking-widest">Workforce Management</span>
+                <div class="h-4 w-px bg-white/10"></div>
+                <span class="text-celeste font-mono text-xs">v8.0.5</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-32 pb-24">
+        <!-- Hero Section -->
+        <section class="max-w-7xl mx-auto px-6 mb-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5 reveal">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-celeste/10 border border-celeste/20 text-celeste text-xs font-bold uppercase tracking-wider mb-6">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-celeste opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-celeste"></span>
+                        </span>
+                        Optimización Operativa
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-black text-white mb-6 tracking-tight leading-tight italic">TaskMaster <span class="text-transparent bg-clip-text bg-gradient-to-r from-celeste to-marino">Pro</span></h1>
+                    <p class="text-lg text-gray-400 mb-8 leading-relaxed max-w-xl">
+                        Plataforma de coordinación diseñada para sincronizar equipos de alto rendimiento. Convierte el caos de la delegación manual en un flujo de trabajo digital estructurado y auditable.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-8">
+                        <span class="px-3 py-1 bg-white/5 rounded border border-white/10 text-xs text-gray-300">Worker Scheduling</span>
+                        <span class="px-3 py-1 bg-white/5 rounded border border-white/10 text-xs text-gray-300">Task Tracking</span>
+                        <span class="px-3 py-1 bg-white/5 rounded border border-white/10 text-xs text-gray-300">Priority Logic</span>
+                    </div>
+                </div>
+                
+                <div class="lg:col-span-7 reveal delay-200">
+                    <!-- Browser Mockup Principal -->
+                    <div class="browser-frame group">
+                        <div class="browser-header">
+                            <div class="dot dot-red"></div>
+                            <div class="dot dot-yellow"></div>
+                            <div class="dot dot-green"></div>
+                        </div>
+                        <div class="relative bg-[#0a0a0a]">
+                            <img src="per8.png" alt="TaskMaster Pro Interface" class="w-full opacity-90 group-hover:opacity-100 transition-opacity duration-500" onerror="this.src='https://via.placeholder.com/1200x800/050505/38bdf8?text=TaskMaster+Pro+UI';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-dark/60 to-transparent pointer-events-none"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Arquitectura y Gestión -->
+        <section class="bg-[#050505] border-y border-white/5 py-24">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
+                    <div class="reveal">
+                        <h2 class="text-3xl font-bold text-white mb-6">🔹 Descripción del Proyecto</h2>
+                        <p class="text-gray-400 text-lg leading-relaxed mb-10">
+                            TaskMaster Pro es el centro de control operativo que sincroniza equipos de trabajo. El sistema centraliza la asignación de responsabilidades, turnos y prioridades en un entorno digital accesible desde cualquier punto de la organización.
+                        </p>
+                        
+                        <div class="space-y-4">
+                            <div class="glass-card p-6 rounded-2xl border-l-4 border-l-celeste flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-celeste/10 flex items-center justify-center text-celeste text-xl">
+                                    <i class="fas fa-traffic-light"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-bold text-sm uppercase">Lógica Semafórica</h4>
+                                    <p class="text-xs text-gray-500">Clasificación inteligente de tareas por urgencia e impacto en la productividad.</p>
+                                </div>
+                            </div>
+                            <div class="glass-card p-6 rounded-2xl border-l-4 border-l-marino flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-marino/10 flex items-center justify-center text-celeste text-xl">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-bold text-sm uppercase">Planificador Visual</h4>
+                                    <p class="text-xs text-gray-500">Organización de turnos evitando solapamientos y garantizando cobertura total.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="reveal delay-200">
+                        <h2 class="text-3xl font-bold text-white mb-8">⚙️ Gestión y Control</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-celeste/40 transition-all">
+                                <h4 class="text-white font-bold mb-3">Asignación Dinámica</h4>
+                                <p class="text-xs text-gray-400 leading-relaxed">Delegación de responsabilidades a trabajadores o equipos con objetivos claros.</p>
+                            </div>
+                            <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-celeste/40 transition-all">
+                                <h4 class="text-white font-bold mb-3">Seguimiento Real</h4>
+                                <p class="text-xs text-gray-400 leading-relaxed">Monitoreo de estados (Pendiente, En Proceso, Completada) en tiempo real.</p>
+                            </div>
+                            <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-celeste/40 transition-all">
+                                <h4 class="text-white font-bold mb-3">Historial Auditable</h4>
+                                <p class="text-xs text-gray-400 leading-relaxed">Registro completo de tareas cumplidas para evaluación de desempeño y metas.</p>
+                            </div>
+                            <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-celeste/40 transition-all">
+                                <h4 class="text-white font-bold mb-3">Canal Oficial</h4>
+                                <p class="text-xs text-gray-400 leading-relaxed">Instrucciones directas sin distorsión desde mandos superiores a personal operativo.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Impacto Operativo -->
+        <section class="max-w-7xl mx-auto px-6 py-24">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">Impacto en la Productividad</h2>
+                <p class="text-gray-500 max-w-2xl mx-auto">Sincronizando el recurso más valioso de la empresa: el tiempo.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Reducción de Tiempos Muertos -->
+                <div class="glass-card p-12 rounded-[3rem] text-center reveal">
+                    <div class="text-celeste text-4xl mb-6"><i class="fas fa-hourglass-end"></i></div>
+                    <h3 class="text-xl font-bold text-white mb-4 uppercase tracking-tighter italic">Tiempos Muertos</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Eliminación de la incertidumbre operativa mediante una hoja de ruta clara desde el inicio de la jornada.</p>
+                </div>
+                <!-- Transparencia -->
+                <div class="glass-card p-12 rounded-[3rem] text-center reveal delay-100 border-b-4 border-b-celeste/30">
+                    <div class="text-celeste text-4xl mb-6"><i class="fas fa-eye"></i></div>
+                    <h3 class="text-xl font-bold text-white mb-4 uppercase tracking-tighter italic">Transparencia</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Control total sobre el avance de los proyectos y reconocimiento del cumplimiento de metas individuales.</p>
+                </div>
+                <!-- Comunicación -->
+                <div class="glass-card p-12 rounded-[3rem] text-center reveal delay-200">
+                    <div class="text-celeste text-4xl mb-6"><i class="fas fa-comments-alt"></i></div>
+                    <h3 class="text-xl font-bold text-white mb-4 uppercase tracking-tighter italic">Comunicación</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Flujo de información sin ruidos, asegurando que cada miembro sepa qué hacer y cuándo hacerlo.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cierre de Ingeniería -->
+        <section class="max-w-5xl mx-auto px-6 py-20 reveal">
+            <div class="relative p-12 md:p-24 bg-gradient-to-tr from-[#050505] to-marino/10 rounded-[4rem] border border-white/5 text-center overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-64 h-64 bg-celeste/5 blur-[100px] rounded-full"></div>
+                <h3 class="text-celeste font-mono text-xs uppercase tracking-[0.4em] mb-12">Filosofía de Ingeniería</h3>
+                <h2 class="text-3xl md:text-5xl font-light text-white leading-tight italic">
+                    "La productividad no se trata de trabajar más, sino de <span class="text-celeste font-bold">trabajar con orden</span>. TaskMaster Pro es el motor que convierte el caos en un flujo estructurado."
+                </h2>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <p class="text-gray-600 text-sm italic">&copy; 2026 Daniel Flores | Sistemas de Gestión de Alto Rendimiento.</p>
+            <div class="flex gap-8">
+                <a href="#" class="text-gray-400 hover:text-celeste transition-colors text-xl"><i class="fab fa-github"></i></a>
+                <a href="#" class="text-gray-400 hover:text-celeste transition-colors text-xl"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Animaciones Reveal
+        const observerOptions = { threshold: 0.15 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

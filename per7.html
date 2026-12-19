@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Dashboard | Daniel Flores</title>
+    
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome para Íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Configuración personalizada de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#000000',
+                        celeste: '#38bdf8',
+                        marino: '#1e3a8a',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #000000; color: #ffffff; }
+        .glass-card {
+            background: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        
+        /* Estilo para simular ventana de navegador */
+        .browser-frame {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .browser-header {
+            background: #1a1a1a;
+            padding: 10px 15px;
+            display: flex;
+            gap: 6px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .dot { width: 8px; height: 8px; border-radius: 50%; }
+        .dot-red { background: #ff5f56; }
+        .dot-yellow { background: #ffbd2e; }
+        .dot-green { background: #27c93f; }
+    </style>
+</head>
+<body class="font-sans text-gray-200">
+
+    <!-- Navegación -->
+    <nav class="fixed w-full z-50 py-5 px-6 md:px-10 glass-card border-b border-white/5">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 text-white hover:text-celeste transition-all group">
+                <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+                <span class="font-semibold tracking-tight">Volver al Portafolio</span>
+            </a>
+            <div class="hidden md:flex items-center gap-4">
+                <span class="text-gray-500 text-xs font-mono uppercase tracking-widest">Business Intelligence</span>
+                <div class="h-4 w-px bg-white/10"></div>
+                <span class="text-celeste font-mono text-xs">v7.1.0</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-32 pb-24">
+        <!-- Hero Section -->
+        <section class="max-w-7xl mx-auto px-6 mb-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5 reveal">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-celeste/10 border border-celeste/20 text-celeste text-xs font-bold uppercase tracking-wider mb-6">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-celeste opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-celeste"></span>
+                        </span>
+                        Data-Driven Strategy
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-black text-white mb-6 tracking-tight leading-tight">Financial <span class="text-transparent bg-clip-text bg-gradient-to-r from-celeste to-marino">Dashboard</span></h1>
+                    <p class="text-lg text-gray-400 mb-8 leading-relaxed max-w-xl">
+                        Inteligencia de datos y control de caja centralizados. Transforma la complejidad numérica en visualizaciones estratégicas para una toma de decisiones en tiempo real.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-8">
+                        <span class="px-3 py-1 bg-white/5 rounded border border-white/10 text-xs text-gray-300">Data Analytics</span>
+                        <span class="px-3 py-1 bg-white/5 rounded border border-white/10 text-xs text-gray-300">KPI Engine</span>
+                        <span class="px-3 py-1 bg-white/5 rounded border border-white/10 text-xs text-gray-300">Cash Flow Tracking</span>
+                    </div>
+                </div>
+                
+                <div class="lg:col-span-7 reveal delay-200">
+                    <!-- Browser Mockup Principal -->
+                    <div class="browser-frame group">
+                        <div class="browser-header">
+                            <div class="dot dot-red"></div>
+                            <div class="dot dot-yellow"></div>
+                            <div class="dot dot-green"></div>
+                        </div>
+                        <div class="relative bg-[#0a0a0a]">
+                            <img src="per7.png" alt="Financial Dashboard Analytics Interface" class="w-full opacity-90 group-hover:opacity-100 transition-opacity duration-500" onerror="this.src='https://via.placeholder.com/1200x800/050505/38bdf8?text=Financial+Insights+UI';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-dark/60 to-transparent pointer-events-none"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Análisis y Visualización -->
+        <section class="bg-[#050505] border-y border-white/5 py-24">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
+                    <div class="reveal">
+                        <h2 class="text-3xl font-bold text-white mb-6">🔹 Descripción del Proyecto</h2>
+                        <p class="text-gray-400 text-lg leading-relaxed mb-10">
+                            El Financial Insights Dashboard es una herramienta diseñada para centralizar la salud financiera de una empresa en una sola pantalla. No solo registra datos; los interpreta visualmente para ofrecer una visión clara sobre la liquidez y el flujo operativo.
+                        </p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex gap-5 p-6 glass-card rounded-2xl border-l-4 border-l-celeste">
+                                <div class="text-celeste text-2xl"><i class="fas fa-chart-pie"></i></div>
+                                <div>
+                                    <h4 class="text-white font-bold mb-1">Estructura Comparativa</h4>
+                                    <p class="text-sm text-gray-500 leading-relaxed">Visualización de la evolución financiera mediante cronogramas y diagramas de barras de alta fidelidad.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-5 p-6 glass-card rounded-2xl border-l-4 border-l-marino">
+                                <div class="text-celeste text-2xl"><i class="fas fa-money-bill-wave"></i></div>
+                                <div>
+                                    <h4 class="text-white font-bold mb-1">Flujo de Efectivo</h4>
+                                    <p class="text-sm text-gray-500 leading-relaxed">Estados de cuenta simplificados fundamentales para la planificación de inversiones y pagos.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="reveal delay-200">
+                        <h2 class="text-3xl font-bold text-white mb-8">⚙️ Capacidades de Análisis</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-celeste/30 transition-all">
+                                <h4 class="text-white font-bold mb-3 flex items-center gap-2">
+                                    <i class="fas fa-sync text-celeste text-xs"></i> Monitoreo Real
+                                </h4>
+                                <p class="text-xs text-gray-400 leading-relaxed">Clasificación instantánea de ingresos y egresos para identificar patrones de gasto.</p>
+                            </div>
+                            <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-celeste/30 transition-all">
+                                <h4 class="text-white font-bold mb-3 flex items-center gap-2">
+                                    <i class="fas fa-percentage text-celeste text-xs"></i> KPIs Automáticos
+                                </h4>
+                                <p class="text-xs text-gray-400 leading-relaxed">Cálculo de márgenes de utilidad, punto de equilibrio y variaciones mensuales.</p>
+                            </div>
+                            <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-celeste/30 transition-all">
+                                <h4 class="text-white font-bold mb-3 flex items-center gap-2">
+                                    <i class="fas fa-project-diagram text-celeste text-xs"></i> Gráficos Dinámicos
+                                </h4>
+                                <p class="text-xs text-gray-400 leading-relaxed">Comparativa visual entre presupuestos proyectados y ejecución real del negocio.</p>
+                            </div>
+                            <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-celeste/30 transition-all">
+                                <h4 class="text-white font-bold mb-3 flex items-center gap-2">
+                                    <i class="fas fa-shield-alt text-celeste text-xs"></i> Transparencia
+                                </h4>
+                                <p class="text-xs text-gray-400 leading-relaxed">Traducción de contabilidad compleja a un lenguaje visual comprensible para socios.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Valor Estratégico -->
+        <section class="max-w-7xl mx-auto px-6 py-24">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">Valor Estratégico</h2>
+                <p class="text-gray-500">Transformando la información en ventaja competitiva.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Toma de Decisiones -->
+                <div class="glass-card p-10 rounded-[2.5rem] text-center reveal border-t-2 border-t-celeste/20">
+                    <div class="text-4xl font-black text-white mb-4">5s</div>
+                    <h4 class="text-white font-bold mb-2">Toma de Decisiones</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">Fotografía exacta de las finanzas para decisiones ágiles basadas en datos reales.</p>
+                </div>
+                <!-- Fugas -->
+                <div class="glass-card p-10 rounded-[2.5rem] text-center reveal delay-100 border-t-2 border-t-marino/20">
+                    <div class="text-4xl font-black text-white mb-4"><i class="fas fa-search-dollar text-celeste mr-3"></i>Alerta</div>
+                    <h4 class="text-white font-bold mb-2">Detección de Fugas</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">Identificación temprana de gastos innecesarios antes de que afecten la rentabilidad.</p>
+                </div>
+                <!-- Claridad -->
+                <div class="glass-card p-10 rounded-[2.5rem] text-center reveal delay-200 border-t-2 border-t-white/10">
+                    <div class="text-4xl font-black text-white mb-4">100%</div>
+                    <h4 class="text-white font-bold mb-2">Claridad Gerencial</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">Elimina las suposiciones financieras mediante una interfaz visual intuitiva y profesional.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Enfoque de Análisis -->
+        <section class="max-w-5xl mx-auto px-6 py-20 reveal">
+            <div class="relative p-12 md:p-24 bg-gradient-to-b from-dark to-[#050505] rounded-[3rem] border border-white/5 text-center">
+                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-1 bg-celeste rounded-full"></div>
+                <h3 class="text-celeste font-mono text-xs uppercase tracking-[0.5em] mb-10">Filosofía de Inteligencia</h3>
+                <h2 class="text-3xl md:text-5xl font-light text-white leading-tight italic">
+                    "Un dashboard no es solo una tabla con colores; es el <span class="text-celeste font-bold">tablero de control</span> de un negocio. Mi objetivo es que puedas responder ¿Cómo está mi empresa hoy? en menos de <span class="text-white border-b border-celeste/50">cinco segundos</span>."
+                </h2>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <p class="text-gray-600 text-sm italic">&copy; 2026 Daniel Flores | Inteligencia de Datos y Software de Control.</p>
+            <div class="flex gap-8">
+                <a href="#" class="text-gray-400 hover:text-white transition-colors text-xl"><i class="fab fa-github"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors text-xl"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Animaciones Reveal
+        const observerOptions = { threshold: 0.15 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
